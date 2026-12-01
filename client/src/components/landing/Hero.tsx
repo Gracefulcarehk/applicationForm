@@ -82,7 +82,8 @@ const Hero: React.FC = () => (
           component="img"
           src={`${process.env.PUBLIC_URL}/img/hero-team.jpg`}
           alt="滿心醫療護理團隊"
-          sx={{ position: 'relative', display: 'block', width: '100%', height: 'auto', borderRadius: 4 }}
+          // Reserve the photo's space before it loads, so the page does not jump and links like /#campaign land in place
+          sx={{ position: 'relative', display: 'block', width: '100%', height: 'auto', aspectRatio: '1378 / 776', borderRadius: 4 }}
         />
       </Box>
     </Box>
