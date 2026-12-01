@@ -33,7 +33,8 @@ const theme = createTheme({
     values: { xs: 0, sm: 600, md: 936, lg: 1200, xl: 1536 },
   },
   palette: {
-    primary: { main: brand.orange, dark: brand.orangeDark, contrastText: brand.white },
+    // Dark text on orange (6.22:1) instead of white (2.48:1), the same as the main site's buttons
+    primary: { main: brand.orange, dark: brand.orangeDark, contrastText: brand.darkBlue },
     secondary: { main: brand.blue, contrastText: brand.white },
     text: { primary: brand.text, secondary: brand.grey },
     background: { default: brand.white, paper: brand.white },
@@ -54,11 +55,18 @@ const theme = createTheme({
   shape: { borderRadius: 12 },
   components: {
     MuiButton: {
-      defaultProps: { disableElevation: true },
+      // The focus outline marks keyboard focus; the focus ripple tinted orange buttons brown under dark text
+      defaultProps: { disableElevation: true, disableFocusRipple: true },
       styleOverrides: {
         root: { borderRadius: 100, padding: '10px 24px' },
         sizeLarge: { padding: '12px 32px', fontSize: '1rem' },
         outlined: { borderColor: brand.outline, backgroundColor: brand.white },
+      },
+    },
+    // Buttons, tabs and icon buttons had no visible keyboard focus
+    MuiButtonBase: {
+      styleOverrides: {
+        root: { '&.Mui-focusVisible': { outline: `3px solid ${brand.darkBlue}`, outlineOffset: 2 } },
       },
     },
     MuiOutlinedInput: {
@@ -67,13 +75,13 @@ const theme = createTheme({
           borderRadius: 12,
           '& .MuiOutlinedInput-notchedOutline': { borderColor: brand.outline },
           '&:hover .MuiOutlinedInput-notchedOutline': { borderColor: brand.blue },
-          '&.Mui-focused .MuiOutlinedInput-notchedOutline': { borderColor: brand.orange },
+          '&.Mui-focused .MuiOutlinedInput-notchedOutline': { borderColor: brand.blue },
         },
       },
     },
     MuiInputLabel: {
       styleOverrides: {
-        root: { color: brand.text, '&.Mui-focused': { color: brand.orange } },
+        root: { color: brand.text, '&.Mui-focused': { color: brand.blue } },
       },
     },
   },

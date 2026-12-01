@@ -16,7 +16,7 @@ const Steps: React.FC = () => (
               height: 40,
               borderRadius: '50%',
               bgcolor: brand.orange,
-              color: brand.white,
+              color: brand.darkBlue,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',

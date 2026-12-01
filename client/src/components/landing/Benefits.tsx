@@ -13,7 +13,7 @@ const Benefits: React.FC = () => {
       <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: 'repeat(4, 1fr)' }, gap: 3 }}>
         {benefits.map((benefit) => (
           <Box key={benefit.title} sx={{ p: 3, borderRadius: 4, bgcolor: brand.beige }}>
-            <Typography variant="h4" component="h3" sx={{ color: brand.orange }}>
+            <Typography variant="h4" component="h3" sx={{ color: brand.darkBlue }}>
               {benefit.title}
             </Typography>
             <Typography sx={{ mt: 1, color: brand.text }}>{benefit.text}</Typography>
