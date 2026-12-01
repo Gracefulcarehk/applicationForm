@@ -1,18 +1,11 @@
 import React, { useState } from 'react';
-import { Link as RouterLink } from 'react-router-dom';
+import { Link as RouterLink, useLocation } from 'react-router-dom';
 import { Box, IconButton, Link } from '@mui/material';
 import MenuIcon from '@mui/icons-material/Menu';
 import CloseIcon from '@mui/icons-material/Close';
 import { brand, HEADER_HEIGHT } from '../../theme';
 import { MAIN_SITE_URL, WHATSAPP_URL } from '../../data/recruitment';
-
-// Landing page sections; absolute so they also work from /apply and /thank-you
-export const navLinks = [
-  { label: '為何加入', href: '/#why' },
-  { label: '現正招募', href: '/#roles' },
-  { label: '申請流程', href: '/#steps' },
-  { label: '常見問題', href: '/#faq' },
-];
+import { getNavbarSettings, NavButton } from '../../data/navbar';
 
 // Same white pill as the main site's 長者社區券 / 加入我們 navbar buttons
 const pillSx = {
@@ -32,10 +25,32 @@ const pillSx = {
   boxShadow: '1px 2px 4px 0px rgba(0, 0, 0, 0.1)',
 } as const;
 
-// Mirrors the main site's navbar (web-app src/app/[locale]/components/Navbar) so both sites look the same
+const buttonLabels: Record<NavButton, string> = {
+  mainSite: '返回滿心醫療官網',
+  apply: '立即申請',
+};
+
+// Mirrors the main site's navbar (web-app src/app/[locale]/components/Navbar) so both sites look the same.
+// Page-specific settings live in data/navbar.ts.
 const SiteHeader: React.FC = () => {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
+  const settings = getNavbarSettings(useLocation().pathname);
+  const menuButtons = settings.buttons.filter((button) => button !== settings.mobileButton);
+
+  const renderButton = (button: NavButton) => {
+    // Buttons other than mobileButton have no room on phones; they are shown in the mobile menu instead
+    const sx = { ...pillSx, display: button === settings.mobileButton ? 'flex' : { xs: 'none', md: 'flex' } };
+    return button === 'apply' ? (
+      <Box key={button} component={RouterLink} to="/apply" onClick={close} sx={sx}>
+        {buttonLabels[button]}
+      </Box>
+    ) : (
+      <Link key={button} href={MAIN_SITE_URL} sx={sx}>
+        {buttonLabels[button]}
+      </Link>
+    );
+  };
 
   return (
     <Box component="header" sx={{ position: 'sticky', top: 0, zIndex: 1100, bgcolor: brand.white }}>
@@ -70,7 +85,7 @@ const SiteHeader: React.FC = () => {
             />
           </RouterLink>
           <Box sx={{ display: { xs: 'none', md: 'flex' }, ml: 3 }}>
-            {navLinks.map((link) => (
+            {settings.links.map((link) => (
               <Link key={link.href} href={link.href} underline="none" sx={{ m: 1.5, color: 'inherit', fontSize: '1rem', lineHeight: 1.5 }}>
                 {link.label}
               </Link>
@@ -78,21 +93,17 @@ const SiteHeader: React.FC = () => {
           </Box>
         </Box>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-          {/* No room on phones; shown in the mobile menu instead */}
-          <Link href={MAIN_SITE_URL} sx={{ ...pillSx, display: { xs: 'none', md: 'flex' } }}>
-            返回滿心醫療官網
-          </Link>
-          <Box component={RouterLink} to="/apply" onClick={close} sx={pillSx}>
-            立即申請
-          </Box>
-          <Link
-            href={WHATSAPP_URL}
-            target="_blank"
-            rel="noopener"
-            sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: { xs: 40, md: 48 }, height: { xs: 40, md: 48 } }}
-          >
-            <Box component="img" src={`${process.env.PUBLIC_URL}/img/whatsapp_logo.png`} alt="WhatsApp" sx={{ width: 30, height: 30 }} />
-          </Link>
+          {settings.buttons.map(renderButton)}
+          {settings.showWhatsApp && (
+            <Link
+              href={WHATSAPP_URL}
+              target="_blank"
+              rel="noopener"
+              sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: { xs: 40, md: 48 }, height: { xs: 40, md: 48 } }}
+            >
+              <Box component="img" src={`${process.env.PUBLIC_URL}/img/whatsapp_logo.png`} alt="WhatsApp" sx={{ width: 30, height: 30 }} />
+            </Link>
+          )}
         </Box>
 
         {open && (
@@ -109,19 +120,22 @@ const SiteHeader: React.FC = () => {
               boxShadow: '0px 4px 4px rgba(0, 0, 0, 0.25)',
             }}
           >
-            {navLinks.map((link) => (
+            {settings.links.map((link) => (
               <Link key={link.href} href={link.href} onClick={close} underline="none" sx={{ display: 'block', p: 1.5, color: 'inherit' }}>
                 {link.label}
               </Link>
             ))}
-            <Link
-              href={MAIN_SITE_URL}
-              onClick={close}
-              underline="none"
-              sx={{ display: 'block', p: 1.5, fontWeight: 600, color: brand.orange }}
-            >
-              返回滿心醫療官網
-            </Link>
+            {menuButtons.map((button) => (
+              <Link
+                key={button}
+                {...(button === 'apply' ? { component: RouterLink, to: '/apply' } : { href: MAIN_SITE_URL })}
+                onClick={close}
+                underline="none"
+                sx={{ display: 'block', p: 1.5, fontWeight: 600, color: brand.orange }}
+              >
+                {buttonLabels[button]}
+              </Link>
+            ))}
           </Box>
         )}
       </Box>
