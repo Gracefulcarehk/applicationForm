@@ -1,6 +1,7 @@
 import React from 'react';
 import { Box, Link, Typography } from '@mui/material';
 import SupplierForm from '../components/SupplierForm';
+import CampaignApplyNotice from '../components/campaign/CampaignApplyNotice';
 import { brand } from '../theme';
 import { REVIEW_TIME } from '../data/recruitment';
 
@@ -16,6 +17,7 @@ const SupplierApplication: React.FC = () => (
           查看常見問題
         </Link>
       </Typography>
+      <CampaignApplyNotice />
     </Box>
     <Box sx={{ maxWidth: 900, mx: 'auto', px: { xs: 2, md: 5 } }}>
       {/* SupplierForm builds the multipart FormData (including files) and submits it itself */}

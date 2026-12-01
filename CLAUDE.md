@@ -30,6 +30,7 @@ This repository is public. Never put secrets, connection strings, account IDs or
 ## Code map
 
 - `client/src/data/recruitment.ts`: all landing page copy (roles, requirements, steps, FAQ, WhatsApp link, review time). Change wording here, not in components. The benefits section stays hidden while `benefits` is empty.
+- `client/src/data/campaigns.ts`: recruitment campaigns (copy, perks, on/off switch, optional dates). The first active one shows after the hero (`#campaign`) and above the application form. Promotion only: applications are not tagged with a campaign, so staff track quotas themselves.
 - `client/src/theme.ts`: brand colours, fonts, breakpoints (`md` is 936px, matching the main site) and `HEADER_HEIGHT`.
 - `client/src/components/layout/`: header and footer, matching the main site's navbar and footer.
 - `client/src/components/landing/`: landing page sections; `client/src/pages/`: the three pages.

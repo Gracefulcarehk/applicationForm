@@ -33,3 +33,12 @@ test('hides the benefits section until benefits are provided', () => {
   render(<App />);
   expect(screen.queryByRole('heading', { name: '加入滿心醫療的福利' })).not.toBeInTheDocument();
 });
+
+test('shows the recruitment campaign directly after the hero', () => {
+  render(<App />);
+  const campaign = document.getElementById('campaign');
+  expect(campaign).not.toBeNull();
+  const hero = screen.getByRole('heading', { level: 1 }).closest('section');
+  expect(hero?.nextElementSibling).toBe(campaign);
+  expect(within(campaign!).getByRole('heading', { level: 2 })).toHaveTextContent('成為滿心醫療首 100 位初代合作夥伴！');
+});
