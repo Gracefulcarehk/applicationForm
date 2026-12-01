@@ -28,7 +28,8 @@ const Hero: React.FC = () => (
             py: 0.5,
             borderRadius: 100,
             bgcolor: brand.white,
-            color: brand.orange,
+            border: `2px solid ${brand.orange}`,
+            color: brand.darkBlue,
             fontWeight: 500,
           }}
         >

@@ -12,7 +12,7 @@ const pillSx = {
   display: 'flex',
   alignItems: 'center',
   whiteSpace: 'nowrap',
-  border: `1px solid ${brand.greyBg}`,
+  border: `2px solid ${brand.orange}`,
   borderRadius: '24px',
   bgcolor: brand.white,
   px: 1.5,
@@ -20,7 +20,7 @@ const pillSx = {
   fontSize: '0.875rem',
   lineHeight: '20px',
   fontWeight: 600,
-  color: brand.orange,
+  color: brand.darkBlue,
   textDecoration: 'none',
   boxShadow: '1px 2px 4px 0px rgba(0, 0, 0, 0.1)',
 } as const;
@@ -131,7 +131,7 @@ const SiteHeader: React.FC = () => {
                 {...(button === 'apply' ? { component: RouterLink, to: '/apply' } : { href: MAIN_SITE_URL })}
                 onClick={close}
                 underline="none"
-                sx={{ display: 'block', p: 1.5, fontWeight: 600, color: brand.orange }}
+                sx={{ display: 'block', p: 1.5, fontWeight: 600, color: brand.darkBlue }}
               >
                 {buttonLabels[button]}
               </Link>

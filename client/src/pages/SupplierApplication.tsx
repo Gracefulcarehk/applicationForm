@@ -13,7 +13,7 @@ const SupplierApplication: React.FC = () => (
       </Typography>
       <Typography sx={{ mt: 1, color: brand.text }}>
         請填妥以下資料並上載所需文件，我們會於 {REVIEW_TIME}內完成審核。有疑問？
-        <Link href="/#faq" sx={{ color: brand.orange }}>
+        <Link href="/#faq" sx={{ color: brand.blue }}>
           查看常見問題
         </Link>
       </Typography>

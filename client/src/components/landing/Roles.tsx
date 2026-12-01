@@ -81,7 +81,7 @@ const Roles: React.FC = () => {
                 fontSize: '0.875rem',
                 fontWeight: 500,
                 bgcolor: active ? brand.white : brand.outline,
-                color: active ? brand.orange : brand.greyTab,
+                color: active ? brand.darkBlue : brand.text,
                 boxShadow: active ? '1px 2px 4px rgba(0, 0, 0, 0.1)' : 'none',
               }}
             >
