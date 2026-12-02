@@ -16,7 +16,7 @@ const validBody = () => ({
   hkid: 'a123456(3)',
   status: 'Approved',
   contactPerson: { nameEn: 'Chan Tai Man', nameCn: '陳大文', email: 'Chan@Example.com', phone: '91234567' },
-  address: { street: '1 Queen\'s Road', addressLine2: '', district: '中西區' },
+  address: { district: '中西區' },
   dateOfBirth: { day: '5', month: '6', year: '1980' },
   professionalCertifications: [{ name: 'PCW 證書', expiryDate: '31/12/2027', uploadDate: '2020-01-01' }],
   bankAccount: { bank: 'HSBC', bankCode: '004', accountNumber: '123456789', cardHolderName: 'CHAN TAI MAN' },
@@ -73,11 +73,16 @@ describe('parseApplication', () => {
     expectRejected({ ...validBody(), dateOfBirth: { day: '31', month: '2', year: '1980' } }, validFiles(), /date of birth/);
   });
 
-  it.each(['HH', 'PCW', 'RN', 'AH'])('accepts the role %s', (supplierType) => {
+  it.each(['HH', 'PCW', 'RN', 'PT', 'OT', 'ST'])('accepts the role %s', (supplierType) => {
     expect(parseApplication({ ...validBody(), supplierType }, validFiles()).fields.supplierType).toBe(supplierType);
   });
 
-  it.each(['Admin', 'EN', 'HCA'])('rejects the unknown supplier type %s', (supplierType) => {
+  it('keeps only the district from the address', () => {
+    const body = { ...validBody(), address: { street: "1 Queen's Road", addressLine2: 'Flat A', district: '中西區' } };
+    expect(parseApplication(body, validFiles()).fields.address).toEqual({ district: '中西區' });
+  });
+
+  it.each(['Admin', 'EN', 'HCA', 'AH'])('rejects the unknown supplier type %s', (supplierType) => {
     expectRejected({ ...validBody(), supplierType }, validFiles(), /supplier type/);
   });
 

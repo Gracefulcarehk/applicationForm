@@ -73,7 +73,7 @@ describe('HKID field', () => {
 });
 
 describe('Position field', () => {
-  test('offers the four recruited roles', () => {
+  test('offers the recruited roles, with therapists listed separately', () => {
     render(
       <MemoryRouter>
         <SupplierForm />
@@ -84,7 +84,23 @@ describe('Position field', () => {
     if (!select) throw new Error('position select not found');
     fireEvent.mouseDown(select);
     const options = screen.getAllByRole('option').map((option) => option.getAttribute('data-value'));
-    expect(options).toEqual(['HH', 'PCW', 'RN', 'AH']);
-    expect(screen.getByRole('option', { name: '輔助醫療人員 Allied Health Professional (AH)' })).toBeInTheDocument();
+    expect(options).toEqual(['HH', 'PCW', 'RN', 'PT', 'OT', 'ST']);
+    for (const name of ['物理治療師 Physiotherapist (PT)', '職業治療師 Occupational Therapist (OT)', '言語治療師 Speech Therapist (ST)']) {
+      expect(screen.getByRole('option', { name })).toBeInTheDocument();
+    }
+    expect(screen.queryByRole('option', { name: /\(AH\)/ })).not.toBeInTheDocument();
+  });
+});
+
+describe('Address section', () => {
+  test('asks for the district only', () => {
+    render(
+      <MemoryRouter>
+        <SupplierForm />
+      </MemoryRouter>
+    );
+    expect(document.querySelector('input[name="address.district"]')).not.toBeNull();
+    expect(document.querySelector('input[name^="address."]:not([name="address.district"])')).toBeNull();
+    expect(screen.queryByLabelText(/詳細地址/)).not.toBeInTheDocument();
   });
 });

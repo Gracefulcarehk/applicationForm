@@ -6,8 +6,6 @@ export interface ContactPerson {
 }
 
 export interface Address {
-  street: string;
-  addressLine2: string;
   district: string;
 }
 
@@ -32,7 +30,7 @@ export interface ProfessionalCertification {
   uploadDate: Date;
 }
 
-export type SupplierType = 'HH' | 'PCW' | 'RN' | 'AH';
+export type SupplierType = 'HH' | 'PCW' | 'RN' | 'PT' | 'OT' | 'ST';
 export type Gender = 'M' | 'F';
 
 export interface DateOfBirth {

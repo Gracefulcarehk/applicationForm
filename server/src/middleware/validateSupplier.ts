@@ -188,8 +188,6 @@ export const parseApplication = (rawBody: unknown, files: UploadedFile[]): Parse
         phone: text(contact.phone, '請輸入聯絡電話 Please enter phone number'),
       },
       address: {
-        street: text(address.street, '地址無效 Invalid address', { optional: true }),
-        addressLine2: text(address.addressLine2, '地址無效 Invalid address', { optional: true }),
         district: text(address.district, '請選擇地區 Please select district'),
       },
       hkid: hkid as string,
