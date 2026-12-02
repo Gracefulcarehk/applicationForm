@@ -56,7 +56,6 @@ export const buildNotification = ({ id, data, files }: ApplicationNotification) 
     row('電郵 Email', c.email),
     row('電話 Phone', c.phone),
     row('性別 Gender', data.gender),
-    row('地址 Address', [a.street, a.addressLine2].filter(Boolean).join(', ')),
     row('地區 District', a.district),
     row('身份證 HKID', data.hkid),
     row('出生日期 Date of birth', `${d.day}/${d.month}/${d.year}`),

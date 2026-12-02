@@ -7,7 +7,7 @@ const data: SupplierData = {
   hkid: 'A1234563',
   idCardFileKey: 'applications/1/id-card.pdf',
   contactPerson: { nameEn: 'Chan <b>Tai</b> Man', nameCn: '陳大文', email: 'chan@example.com', phone: '91234567' },
-  address: { street: '1 Road', addressLine2: '', district: '中西區' },
+  address: { district: '中西區' },
   dateOfBirth: { day: '5', month: '6', year: '1980' },
   professionalCertifications: [
     { name: 'RN', fileKey: 'applications/1/certification-1.pdf', expiryDate: '31/12/2027', uploadDate: new Date() },
@@ -40,10 +40,10 @@ describe('buildNotification', () => {
   });
 
   it('shows the role with its Chinese name', () => {
-    const { subject, html } = buildNotification({ id: 'abc123', data: { ...data, supplierType: 'AH' }, files: [] });
+    const { subject, html } = buildNotification({ id: 'abc123', data: { ...data, supplierType: 'OT' }, files: [] });
 
-    expect(subject).toContain('輔助醫療人員 AH');
-    expect(html).toContain('輔助醫療人員 AH');
+    expect(subject).toContain('職業治療師 OT');
+    expect(html).toContain('職業治療師 OT');
   });
 
   it('attaches files up to the size cap and lists the rest by R2 key', () => {

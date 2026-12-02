@@ -25,8 +25,9 @@ export const whyJoin: { icon: WhyIcon; title: string }[] = [
 
 export type RoleIcon = 'housework' | 'care' | 'nurse' | 'rehab';
 
+// Landing page 現正招募 tabs. Allied health (AH) is one tab here but three positions on the form.
 export type Role = {
-  code: SupplierType;
+  code: string;
   name: string;
   englishName: string;
   icon: RoleIcon;
@@ -37,7 +38,6 @@ export type Role = {
   scope: string[];
 };
 
-// Same order and codes as the application form's 申請職位 list
 export const roles: Role[] = [
   {
     code: 'HH',
@@ -79,6 +79,16 @@ export const roles: Role[] = [
     qualifications: ['物理治療師', '職業治療師', '言語治療師'],
     scope: ['針對客戶需要和病情，為客戶制定治療計劃', '為客戶和家屬提供護理指導，以便調適生活'],
   },
+];
+
+// The application form's 申請職位 list. Codes must match SUPPLIER_TYPES in server/src/models/supplierModel.ts.
+export const positions: { code: SupplierType; name: string; englishName: string }[] = [
+  { code: 'HH', name: '家務助理', englishName: 'Home Helper' },
+  { code: 'PCW', name: '起居照顧員', englishName: 'Personal Care Worker' },
+  { code: 'RN', name: '註冊護士', englishName: 'Registered Nurse' },
+  { code: 'PT', name: '物理治療師', englishName: 'Physiotherapist' },
+  { code: 'OT', name: '職業治療師', englishName: 'Occupational Therapist' },
+  { code: 'ST', name: '言語治療師', englishName: 'Speech Therapist' },
 ];
 
 export const requirements = ['香港身份證', '相關醫療專業證書', '同理心價值', '香港銀行戶口證明（用作出糧）'];

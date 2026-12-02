@@ -25,7 +25,7 @@ import AddIcon from '@mui/icons-material/Add';
 import { supplierApi } from '../services/api';
 import { useNavigate } from 'react-router-dom';
 import { hongKongBanks } from '../data/hongKongBanks';
-import { roles } from '../data/recruitment';
+import { positions } from '../data/recruitment';
 import { HEADER_HEIGHT } from '../theme';
 
 export const HKID_PLACEHOLDER = '請按此身份證嘅格式輸入，例如 A123456(3)';
@@ -55,8 +55,6 @@ export const validationSchema = Yup.object({
   }),
   gender: Yup.string().required('請選擇性別 Please select gender'),
   address: Yup.object({
-    street: Yup.string(),
-    addressLine2: Yup.string(),
     district: Yup.string().required('請選擇地區 Please select district'),
   }),
   // 1-2 English letters, 6 digits and the check digit in brackets (10-11 characters), e.g. A123456(3)
@@ -111,8 +109,6 @@ const defaultValues: Omit<Supplier, '_id'> = {
   },
   gender: 'M',
   address: {
-    street: '',
-    addressLine2: '',
     district: '',
   },
   hkid: '',
@@ -338,8 +334,6 @@ const SupplierForm: React.FC<SupplierFormProps> = ({
       formData.append('contactPerson[phone]', values.contactPerson.phone);
 
       // Add address fields
-      formData.append('address[street]', values.address.street);
-      formData.append('address[addressLine2]', values.address.addressLine2);
       formData.append('address[district]', values.address.district);
 
       // Add date of birth fields
@@ -462,9 +456,9 @@ const SupplierForm: React.FC<SupplierFormProps> = ({
                   error={touched.supplierType && Boolean(errors.supplierType)}
                   helperText={touched.supplierType && errors.supplierType}
                 >
-                  {roles.map((role) => (
-                    <MenuItem key={role.code} value={role.code}>
-                      {role.name} {role.englishName} ({role.code})
+                  {positions.map((position) => (
+                    <MenuItem key={position.code} value={position.code}>
+                      {position.name} {position.englishName} ({position.code})
                     </MenuItem>
                   ))}
                 </Field>
@@ -688,26 +682,6 @@ const SupplierForm: React.FC<SupplierFormProps> = ({
                   住址 Address
                 </Typography>
                 <Grid container spacing={{ xs: 1, sm: 2 }}>
-                  <Grid item xs={12}>
-                    <Field
-                      name="address.street"
-                      as={TextField}
-                      label="詳細地址 1 Address Line 1"
-                      fullWidth
-                      error={touched.address?.street && Boolean(errors.address?.street)}
-                      helperText={touched.address?.street && errors.address?.street}
-                    />
-                  </Grid>
-                  <Grid item xs={12}>
-                    <Field
-                      name="address.addressLine2"
-                      as={TextField}
-                      label="詳細地址 2 Address Line 2"
-                      fullWidth
-                      error={touched.address?.addressLine2 && Boolean(errors.address?.addressLine2)}
-                      helperText={touched.address?.addressLine2 && errors.address?.addressLine2}
-                    />
-                  </Grid>
                   <Grid item xs={12}>
                     <Field
                       name="address.district"

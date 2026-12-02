@@ -36,8 +36,6 @@ const validSubmission = (app: ReturnType<typeof setup>['app']) =>
     .field('contactPerson[nameCn]', '陳大文')
     .field('contactPerson[email]', 'chan@example.com')
     .field('contactPerson[phone]', '91234567')
-    .field('address[street]', "1 Queen's Road")
-    .field('address[addressLine2]', '')
     .field('address[district]', '中西區')
     .field('dateOfBirth[day]', '5')
     .field('dateOfBirth[month]', '6')
